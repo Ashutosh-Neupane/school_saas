@@ -1,0 +1,25 @@
+/* Hide Help/Support dropdown in navbar */
+.dropdown-help {
+    display: none !important;
+}
+
+/* Hide mobile help menu */
+.mobile-help {
+    display: none !important;
+}
+
+/* Hide About menu item */
+a[data-action="about"] {
+    display: none !important;
+}
+
+/* Hide footer branding */
+.footer-powered {
+    display: none !important;
+}
+
+/* Hide Frappe links in footer */
+footer a[href*="frappe.io"],
+footer a[href*="erpnext.com"] {
+    display: none !important;
+}

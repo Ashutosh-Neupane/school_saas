@@ -1,0 +1,8 @@
+.footer-powered {
+	display: none !important;
+}
+
+footer a[href*="frappe.io"],
+footer a[href*="erpnext.com"] {
+	display: none !important;
+}

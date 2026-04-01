@@ -1,0 +1,8 @@
+include MANIFEST.in
+include requirements.txt
+recursive-include whitelabel *.py
+recursive-include whitelabel *.js
+recursive-include whitelabel *.css
+recursive-include whitelabel *.json
+recursive-include whitelabel *.html
+recursive-include whitelabel *.txt

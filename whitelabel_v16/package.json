@@ -1,0 +1,10 @@
+{
+  "name": "whitelabel",
+  "version": "16.0.0",
+  "description": "ERPNext v16 Whitelabel",
+  "main": "whitelabel/public/js/whitelabel.js",
+  "scripts": {},
+  "keywords": [],
+  "author": "Ops Agora",
+  "license": "MIT"
+}

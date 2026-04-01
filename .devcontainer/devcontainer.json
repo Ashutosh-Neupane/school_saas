@@ -1,0 +1,51 @@
+{
+  "name": "ERPNext Frappe Dev Container",
+  "dockerComposeFile": "../docker-compose.enhanced.yml",
+  "service": "backend",
+  "workspaceFolder": "/home/frappe/frappe-bench",
+  "shutdownAction": "none",
+  "remoteUser": "frappe",
+  "overrideCommand": false,
+  "runServices": [
+    "db",
+    "redis-cache",
+    "redis-queue",
+    "backend",
+    "frontend",
+    "websocket",
+    "scheduler",
+    "queue-long",
+    "queue-short"
+  ],
+  "forwardPorts": [8080, 8000, 9000],
+  "portsAttributes": {
+    "8080": {
+      "label": "ERPNext Frontend",
+      "onAutoForward": "notify"
+    },
+    "8000": {
+      "label": "Frappe Backend",
+      "onAutoForward": "silent"
+    },
+    "9000": {
+      "label": "WebSocket",
+      "onAutoForward": "silent"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "esbenp.prettier-vscode",
+        "ms-azuretools.vscode-docker"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/home/frappe/frappe-bench/env/bin/python",
+        "python.terminal.activateEnvironment": true,
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+  "postAttachCommand": "echo '✅ Connected to ERPNext Frappe Bench!'"
+}
