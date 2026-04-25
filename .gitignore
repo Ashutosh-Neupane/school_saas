@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 k6-results/
 test_output*.txt
+nepal_compliance_reference/

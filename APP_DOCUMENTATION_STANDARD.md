@@ -66,6 +66,9 @@ Must answer:
 - include concrete document names and flows
 - keep terminology consistent across all apps
 - update docs in the same change that updates behavior
+- do not let one document pretend to own multiple unrelated business domains
+- every ledger-impact statement should say which ERP documents are touched
+- every API reference should identify whether the endpoint is guest, authenticated, desk-only, or callback-only
 
 ## App Categories And Expected Docs
 
@@ -76,3 +79,9 @@ Must answer:
 - `trevo_whitelabel`: `README.md`, `walkthrough.md`, `IMPLEMENTATION_PLAN.md`; API and ledger docs only if the app exposes APIs or accounting effects
 - `trevo_hr_nepal`: all files including `LEDGER_IMPACT.md` if payroll postings are included
 - `trevo_accounting_nepal`: all files including `LEDGER_IMPACT.md`
+
+## Boundary Rules
+
+- do not create a god settings DocType that mixes storefront, payment, compliance, branding, HR, and accounting fields
+- keep app hooks focused on the app's real ownership
+- keep logs, reports, and settings inside the app that owns the underlying business truth

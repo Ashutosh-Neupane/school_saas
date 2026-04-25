@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "source_app": "denimnation_ecommerce",
+  "shared_foundation": [
+    "nepali_date_bridge"
+  ],
+  "apps": [
+    {
+      "name": "trevo_commerce_core",
+      "category": "commerce",
+      "requires_ledger_impact": false,
+      "docs": [
+        "README.md",
+        "API_REFERENCE.md",
+        "walkthrough.md",
+        "IMPLEMENTATION_PLAN.md"
+      ],
+      "owns": [
+        "auth",
+        "profile",
+        "cart",
+        "wishlist",
+        "catalog",
+        "collections",
+        "search",
+        "checkout",
+        "order_placement",
+        "reviews",
+        "contact"
+      ],
+      "source_modules": [
+        "api_logic/auth.py",
+        "api_logic/profile.py",
+        "api_logic/cart.py",
+        "api_logic/wishlist.py",
+        "api_logic/shop.py",
+        "api_logic/search.py",
+        "api_logic/collections.py",
+        "api_logic/checkout.py",
+        "api_logic/order.py",
+        "api_logic/review_api.py",
+        "api_logic/contact.py"
+      ]
+    },
+    {
+      "name": "trevo_commerce_payments_nepal",
+      "category": "payments",
+      "requires_ledger_impact": true,
+      "docs": [
+        "README.md",
+        "API_REFERENCE.md",
+        "walkthrough.md",
+        "IMPLEMENTATION_PLAN.md",
+        "LEDGER_IMPACT.md"
+      ],
+      "owns": [
+        "gateway_config",
+        "gateway_callbacks",
+        "payment_logs",
+        "payment_state",
+        "cod_normalization",
+        "settlement_ready_records"
+      ],
+      "source_modules": [
+        "api_logic/payment_controller.py",
+        "api_logic/payments.py",
+        "www/payment",
+        "doctype/payment_log",
+        "doctype/order_payments_table"
+      ]
+    },
+    {
+      "name": "trevo_commerce_compliance_nepal",
+      "category": "compliance",
+      "requires_ledger_impact": true,
+      "docs": [
+        "README.md",
+        "API_REFERENCE.md",
+        "walkthrough.md",
+        "IMPLEMENTATION_PLAN.md",
+        "LEDGER_IMPACT.md"
+      ],
+      "owns": [
+        "cbms_integration",
+        "fiscal_validation",
+        "ird_sync_logs",
+        "compliance_status",
+        "vat_guardrails"
+      ],
+      "source_modules": [
+        "api_logic/cbms.py",
+        "doctype/cbms_sync_log"
+      ]
+    },
+    {
+      "name": "trevo_commerce_ops",
+      "category": "operations",
+      "requires_ledger_impact": true,
+      "docs": [
+        "README.md",
+        "API_REFERENCE.md",
+        "walkthrough.md",
+        "IMPLEMENTATION_PLAN.md",
+        "LEDGER_IMPACT.md"
+      ],
+      "owns": [
+        "pick_lists",
+        "fulfilment",
+        "sales_order_flagging",
+        "courier_settlements",
+        "ops_reports",
+        "warehouse_dashboards"
+      ],
+      "source_modules": [
+        "api_logic/fulfilment.py",
+        "doctype/courier_settlement_batch",
+        "doctype/courier_settlement_row",
+        "doctype/sales_order_flag_rule",
+        "doctype/sales_order_flag_row",
+        "report/low_stock_items",
+        "report/unfulfilled_sales_order_items"
+      ]
+    },
+    {
+      "name": "trevo_whitelabel",
+      "category": "branding",
+      "requires_ledger_impact": false,
+      "docs": [
+        "README.md",
+        "API_REFERENCE.md",
+        "walkthrough.md",
+        "IMPLEMENTATION_PLAN.md"
+      ],
+      "owns": [
+        "branding",
+        "theme_assets",
+        "navigation",
+        "homepage_blocks",
+        "footer_content",
+        "site_copy"
+      ],
+      "source_modules": [
+        "api_logic/config.py",
+        "doctype/site_config",
+        "doctype/homepage_config",
+        "doctype/nav_item",
+        "doctype/footer_store_item",
+        "public"
+      ]
+    },
+    {
+      "name": "trevo_hr_nepal",
+      "category": "hr",
+      "requires_ledger_impact": true,
+      "docs": [
+        "README.md",
+        "API_REFERENCE.md",
+        "walkthrough.md",
+        "IMPLEMENTATION_PLAN.md",
+        "LEDGER_IMPACT.md"
+      ],
+      "owns": [
+        "nepal_hr_rules",
+        "attendance_extensions",
+        "leave_extensions",
+        "payroll_compliance",
+        "statutory_deductions"
+      ],
+      "source_modules": []
+    },
+    {
+      "name": "trevo_accounting_nepal",
+      "category": "accounting",
+      "requires_ledger_impact": true,
+      "docs": [
+        "README.md",
+        "API_REFERENCE.md",
+        "walkthrough.md",
+        "IMPLEMENTATION_PLAN.md",
+        "LEDGER_IMPACT.md"
+      ],
+      "owns": [
+        "vat_reports",
+        "fiscal_registers",
+        "nepal_accounting_controls",
+        "shared_statutory_ledgers"
+      ],
+      "source_modules": []
+    }
+  ],
+  "settings_split": {
+    "trevo_commerce_core": [
+      "guest_checkout",
+      "coupons",
+      "delivery_rules",
+      "search_behavior",
+      "b2b_price_lists",
+      "abandoned_cart_storefront_defaults",
+      "calendar_mode"
+    ],
+    "trevo_commerce_payments_nepal": [
+      "payment_methods",
+      "default_payment_method",
+      "default_online_gateway",
+      "sandbox_mode",
+      "gateway_credentials",
+      "gateway_urls",
+      "payment_expiry",
+      "payment_accounts"
+    ],
+    "trevo_commerce_compliance_nepal": [
+      "cbms_toggle",
+      "cbms_status",
+      "cbms_api_url",
+      "cbms_pan",
+      "cbms_fiscal_year",
+      "cbms_credentials",
+      "vat_guardrails"
+    ],
+    "trevo_commerce_ops": [
+      "warehouse",
+      "backorders",
+      "low_stock_threshold",
+      "courier_settlement_defaults"
+    ],
+    "trevo_whitelabel": [
+      "logo",
+      "theme",
+      "homepage",
+      "navigation",
+      "footer",
+      "site_copy"
+    ]
+  }
+}

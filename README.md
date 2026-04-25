@@ -1,22 +1,52 @@
 # School SaaS Workspace
 
-This workspace is being narrowed to a clean Nepal-focused ecommerce baseline.
+This workspace is now centered on one practical goal: turn the current `denimnation_ecommerce` app into a clean Trevo Cloud Nepal-compliant commerce platform without repeating the "one giant app" problem.
 
-Current app scope:
+## What We Are Keeping Active
 
-- `denimnation_ecommerce`: the main ecommerce customization app
-- `nepali_date_bridge`: a small shared Nepali date utility app
-
-Infrastructure kept on purpose:
-
+- `denimnation_ecommerce`: the current source app and feature inventory
+- `nepali_date_bridge`: the shared Nepal date utility foundation
 - `Dockerfile`
 - `docker-compose.enhanced.yml`
 
-Top-level guides:
+## What This Repository Now Contains
 
-- `UNDERSTANDING.md`: architecture direction, app split, and implementation method
-- `APP_DOCUMENTATION_STANDARD.md`: the documentation contract every future app should follow
+- the current ecommerce implementation in `denimnation_ecommerce`
+- the Nepal date bridge in `nepali_date_bridge`
+- workspace-level architecture and documentation standards
+- a Trevo multi-app blueprint under `trevo_architecture/`
+- validation tests that make sure the blueprint stays complete
 
-Important constraint:
+## Architecture Direction
 
-- The `yarsa/nepal-compliance` project is GPL-3.0 licensed. We can study its structure, compliance coverage, and engineering patterns, but we should not copy its code into a commercial app unless you intentionally adopt GPL obligations for your own distribution.
+The target is a smaller-app Trevo suite instead of one all-purpose app:
+
+1. `trevo_commerce_core`
+2. `trevo_commerce_payments_nepal`
+3. `trevo_commerce_compliance_nepal`
+4. `trevo_commerce_ops`
+5. `trevo_whitelabel`
+6. `trevo_hr_nepal`
+7. `trevo_accounting_nepal`
+
+`denimnation_ecommerce` remains the temporary source of truth while we extract features into these boundaries in a controlled way.
+
+## Documentation Map
+
+- [UNDERSTANDING.md](/Users/ashutoshneupane/Desktop/School_saas/UNDERSTANDING.md)
+- [APP_LANDSCAPE.md](/Users/ashutoshneupane/Desktop/School_saas/APP_LANDSCAPE.md)
+- [TREVO_SYSTEM_GUIDE.md](/Users/ashutoshneupane/Desktop/School_saas/TREVO_SYSTEM_GUIDE.md)
+- [NEPAL_COMPLIANCE_PATTERNS.md](/Users/ashutoshneupane/Desktop/School_saas/NEPAL_COMPLIANCE_PATTERNS.md)
+- [APP_DOCUMENTATION_STANDARD.md](/Users/ashutoshneupane/Desktop/School_saas/APP_DOCUMENTATION_STANDARD.md)
+- [trevo_architecture/manifest.json](/Users/ashutoshneupane/Desktop/School_saas/trevo_architecture/manifest.json)
+
+## Licensing Rule
+
+`yarsa/nepal-compliance` is GPL-3.0. In this workspace we treat it as a reference for:
+
+- compliance surface area
+- app boundaries
+- setup/reporting patterns
+- engineering discipline
+
+We do not copy its source code, SQL, DocType JSON, templates, or report definitions into Trevo.
