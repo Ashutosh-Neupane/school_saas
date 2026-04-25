@@ -1,0 +1,139 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-04-22 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "intro_section",
+  "nepali_date_only",
+  "english_date_shadow",
+  "column_break_a",
+  "nepali_to_english_section",
+  "nepali_date_convert",
+  "nepali_date_time_convert",
+  "column_break_b",
+  "english_date_convert",
+  "english_datetime_convert",
+  "english_to_nepali_section",
+  "english_date_convert_one",
+  "english_datetime_convert_one",
+  "column_break_c",
+  "nepali_date_convert_one",
+  "nepali_date_time_convert_one",
+  "children_section",
+  "table_child"
+ ],
+ "fields": [
+  {
+   "fieldname": "intro_section",
+   "fieldtype": "Section Break",
+   "label": "Demo"
+  },
+  {
+   "description": "Nepali date input that mirrors into a hidden AD field.",
+   "fieldname": "nepali_date_only",
+   "fieldtype": "Data",
+   "label": "Nepali Date Only"
+  },
+  {
+   "fieldname": "english_date_shadow",
+   "fieldtype": "Date",
+   "hidden": 1,
+   "label": "English Date Shadow"
+  },
+  {
+   "fieldname": "column_break_a",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "nepali_to_english_section",
+   "fieldtype": "Section Break",
+   "label": "Nepali To English Date Conversion"
+  },
+  {
+   "fieldname": "nepali_date_convert",
+   "fieldtype": "Data",
+   "label": "Nepali Date Convert"
+  },
+  {
+   "fieldname": "nepali_date_time_convert",
+   "fieldtype": "Data",
+   "label": "Nepali Datetime Convert"
+  },
+  {
+   "fieldname": "column_break_b",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "english_date_convert",
+   "fieldtype": "Date",
+   "label": "English Date Convert"
+  },
+  {
+   "fieldname": "english_datetime_convert",
+   "fieldtype": "Datetime",
+   "label": "English Datetime Convert"
+  },
+  {
+   "fieldname": "english_to_nepali_section",
+   "fieldtype": "Section Break",
+   "label": "English To Nepali Date Conversion"
+  },
+  {
+   "fieldname": "english_date_convert_one",
+   "fieldtype": "Date",
+   "label": "English Date Convert One"
+  },
+  {
+   "fieldname": "english_datetime_convert_one",
+   "fieldtype": "Datetime",
+   "label": "English Datetime Convert One"
+  },
+  {
+   "fieldname": "column_break_c",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "nepali_date_convert_one",
+   "fieldtype": "Data",
+   "label": "Nepali Date Convert One"
+  },
+  {
+   "fieldname": "nepali_date_time_convert_one",
+   "fieldtype": "Data",
+   "label": "Nepali Datetime Convert One"
+  },
+  {
+   "fieldname": "children_section",
+   "fieldtype": "Section Break",
+   "label": "Child Table Demo"
+  },
+  {
+   "fieldname": "table_child",
+   "fieldtype": "Table",
+   "label": "Table Child",
+   "options": "Nepali Date Demo Child"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "module": "Nepali Date",
+ "name": "Nepali Date Demo",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

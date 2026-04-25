@@ -9,6 +9,7 @@ services:
       - sites:/home/frappe/frappe-bench/sites
       - apps:/home/frappe/frappe-bench/apps
       - ./denimnation_ecommerce:/home/frappe/frappe-bench/apps/denimnation_ecommerce
+      - ./nepali_date_bridge:/home/frappe/frappe-bench/apps/nepali_date_bridge
       - assets:/home/frappe/frappe-bench/sites/assets
       - logs:/home/frappe/frappe-bench/logs
   
@@ -33,7 +34,7 @@ services:
         bench set-config -g redis_queue "redis://$$REDIS_QUEUE";
         bench set-config -g redis_socketio "redis://$$REDIS_QUEUE";
         bench set-config -gp socketio_port $$SOCKETIO_PORT;
-        python3 -c 'import json; path = "sites/common_site_config.json"; data = json.load(open(path)) if __import__("os").path.exists(path) else {}; data["user_type_doctype_limit"] = {"employee_self_service": 100, "vendor": 100}; json.dump(data, open(path, "w"), indent=1)';
+        python3 -c 'import json; path = "sites/common_site_config.json"; data = json.load(open(path)) if __import__("os").path.exists(path) else {}; data["user_type_doctype_limit"] = {"employee_self_service": 100, "vendor": 100}; data["allow_cors"] = "*"; json.dump(data, open(path, "w"), indent=1)';
     environment:
       DB_HOST: db
       DB_PORT: "3306"
@@ -44,6 +45,7 @@ services:
       - sites:/home/frappe/frappe-bench/sites
       - apps:/home/frappe/frappe-bench/apps
       - ./denimnation_ecommerce:/home/frappe/frappe-bench/apps/denimnation_ecommerce
+      - ./nepali_date_bridge:/home/frappe/frappe-bench/apps/nepali_date_bridge
       - assets:/home/frappe/frappe-bench/sites/assets
       - logs:/home/frappe/frappe-bench/logs
   
@@ -61,6 +63,7 @@ services:
       - sites:/home/frappe/frappe-bench/sites
       - apps:/home/frappe/frappe-bench/apps
       - ./denimnation_ecommerce:/home/frappe/frappe-bench/apps/denimnation_ecommerce
+      - ./nepali_date_bridge:/home/frappe/frappe-bench/apps/nepali_date_bridge
       - assets:/home/frappe/frappe-bench/sites/assets
       - logs:/home/frappe/frappe-bench/logs
     entrypoint:
@@ -85,13 +88,18 @@ services:
         echo "sites/common_site_config.json found" &&
         sleep 5 &&
         if [ -d "sites/localhost" ]; then
-        echo "Site localhost already exists, skipping create." &&
+        echo "Site localhost already exists, running migrate." &&
+        /home/frappe/frappe-bench/env/bin/python -m pip install -e /home/frappe/frappe-bench/apps/nepali_date_bridge &&
+        bench --site localhost install-app nepali_date_bridge || true &&
+        bench --site localhost migrate &&
         printf '%s\n' localhost > sites/currentsite.txt;
         else
-        bench new-site --mariadb-root-username=root --mariadb-root-password=admin --mariadb-user-host-login-scope=% --admin-password=admin --install-app erpnext --install-app hrms --install-app denimnation_ecommerce --set-default localhost &&
+        ls -1 apps > sites/apps.txt &&
+        /home/frappe/frappe-bench/env/bin/python -m pip install -e /home/frappe/frappe-bench/apps/nepali_date_bridge &&
+        bench new-site --mariadb-root-username=root --mariadb-root-password=admin --mariadb-user-host-login-scope=% --admin-password=admin --install-app erpnext --install-app hrms --install-app denimnation_ecommerce --install-app nepali_date_bridge --set-default localhost &&
         echo "Building frontend assets (CSS/JS)..." &&
         export PATH="/home/frappe/.nvm/versions/node/v24.12.0/bin:$$PATH" &&
-        cd /home/frappe/frappe-bench && bench build --app frappe --app erpnext --app hrms --app denimnation_ecommerce;
+        cd /home/frappe/frappe-bench && bench build --app frappe --app erpnext --app hrms --app denimnation_ecommerce --app nepali_date_bridge;
         fi
   
   db:
@@ -138,6 +146,7 @@ services:
       - sites:/home/frappe/frappe-bench/sites
       - apps:/home/frappe/frappe-bench/apps
       - ./denimnation_ecommerce:/home/frappe/frappe-bench/apps/denimnation_ecommerce
+      - ./nepali_date_bridge:/home/frappe/frappe-bench/apps/nepali_date_bridge
       - assets:/home/frappe/frappe-bench/sites/assets
       - logs:/home/frappe/frappe-bench/logs
     ports:
@@ -157,6 +166,7 @@ services:
       - sites:/home/frappe/frappe-bench/sites
       - apps:/home/frappe/frappe-bench/apps
       - ./denimnation_ecommerce:/home/frappe/frappe-bench/apps/denimnation_ecommerce
+      - ./nepali_date_bridge:/home/frappe/frappe-bench/apps/nepali_date_bridge
       - assets:/home/frappe/frappe-bench/sites/assets
       - logs:/home/frappe/frappe-bench/logs
   
@@ -174,6 +184,7 @@ services:
       - sites:/home/frappe/frappe-bench/sites
       - apps:/home/frappe/frappe-bench/apps
       - ./denimnation_ecommerce:/home/frappe/frappe-bench/apps/denimnation_ecommerce
+      - ./nepali_date_bridge:/home/frappe/frappe-bench/apps/nepali_date_bridge
       - assets:/home/frappe/frappe-bench/sites/assets
       - logs:/home/frappe/frappe-bench/logs
   
@@ -205,6 +216,7 @@ services:
       - sites:/home/frappe/frappe-bench/sites
       - apps:/home/frappe/frappe-bench/apps
       - ./denimnation_ecommerce:/home/frappe/frappe-bench/apps/denimnation_ecommerce
+      - ./nepali_date_bridge:/home/frappe/frappe-bench/apps/nepali_date_bridge
       - assets:/home/frappe/frappe-bench/sites/assets
       - logs:/home/frappe/frappe-bench/logs
   
@@ -223,8 +235,67 @@ services:
       - sites:/home/frappe/frappe-bench/sites
       - apps:/home/frappe/frappe-bench/apps
       - ./denimnation_ecommerce:/home/frappe/frappe-bench/apps/denimnation_ecommerce
+      - ./nepali_date_bridge:/home/frappe/frappe-bench/apps/nepali_date_bridge
       - assets:/home/frappe/frappe-bench/sites/assets
       - logs:/home/frappe/frappe-bench/logs
+
+
+  tester-ecommerce:
+    image: custom-erpnext-hrms:latest
+    depends_on:
+      backend:
+        condition: service_started
+    deploy:
+      restart_policy:
+        condition: none
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites
+      - apps:/home/frappe/frappe-bench/apps
+      - ./denimnation_ecommerce:/home/frappe/frappe-bench/apps/denimnation_ecommerce
+      - ./nepali_date_bridge:/home/frappe/frappe-bench/apps/nepali_date_bridge
+      - assets:/home/frappe/frappe-bench/sites/assets
+      - logs:/home/frappe/frappe-bench/logs
+    environment:
+      - FRAPPE_SITE_NAME_HEADER=localhost
+    command:
+      - sleep
+      - infinity
+
+  # ── k6 Load Tester ────────────────────────────────────────────────────────
+  # Runs INSIDE the Docker network so it hits frontend:8080 directly.
+  # Usage:
+  #   Standard run:  docker compose -f docker-compose.enhanced.yml run --rm k6
+  #   Capacity test: docker compose -f docker-compose.enhanced.yml run --rm -e PEAK=1 k6
+  #   Custom creds:  docker compose -f docker-compose.enhanced.yml run --rm \
+  #                    -e B2C_USER=real@email.com -e B2C_PASS=realpass k6
+  k6:
+    image: grafana/k6:latest
+    depends_on:
+      frontend:
+        condition: service_started
+    deploy:
+      restart_policy:
+        condition: none
+    volumes:
+      - ./load_test.js:/scripts/load_test.js:ro
+      - ./k6-results:/results
+    environment:
+      # Target the nginx frontend inside the Docker network
+      BASE_URL: http://frontend:8080
+      # Test account credentials — override with real seeded accounts
+      B2C_USER: ${B2C_USER:-rabinkarki970@gmail.com}
+      B2C_PASS: ${B2C_PASS:-admin@1234}
+      B2B_USER: ${B2B_USER:-rabinkarki970@gmail.com}
+      B2B_PASS: ${B2B_PASS:-admin@1234}
+      # Set PEAK=1 to run the 1000-VU capacity ramp instead
+      PEAK: ${PEAK:-}
+      # k6 output — write JSON summary to /results for later inspection
+      K6_OUT: json=/results/summary.json
+    command:
+      - run
+      - --out
+      - json=/results/summary.json
+      - /scripts/load_test.js
 
   # 🔥 NEW: Biometric Attendance Sync Service
   biometric-sync:
@@ -263,3 +334,5 @@ volumes:
   apps:
   logs:
   biometric-logs:  # New volume for biometric sync logs
+  # k6 results are written to a host-mounted folder (./k6-results), not a named volume,
+  # so no entry needed here — the bind mount in the k6 service handles it.

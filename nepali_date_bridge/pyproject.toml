@@ -1,0 +1,17 @@
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "nepali_date_bridge"
+authors = [{ name = "Ashutosh", email = "contact@dndts.net" }]
+description = "Reusable Nepali date conversion bridge for Frappe/ERPNext"
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = [
+    "nepali==1.2.0",
+]
+
+[tool.bench]
+source-link = "."
