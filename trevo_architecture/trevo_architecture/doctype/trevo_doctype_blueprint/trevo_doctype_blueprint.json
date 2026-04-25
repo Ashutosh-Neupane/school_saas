@@ -1,0 +1,93 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-04-25 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "target_app",
+  "blueprint_name",
+  "doctype_name",
+  "blueprint_kind",
+  "is_single",
+  "ledger_touchpoint",
+  "source_reference",
+  "rationale"
+ ],
+ "fields": [
+  {
+   "fieldname": "target_app",
+   "fieldtype": "Link",
+   "label": "Target App",
+   "options": "Trevo App Domain",
+   "reqd": 1
+  },
+  {
+   "fieldname": "blueprint_name",
+   "fieldtype": "Data",
+   "label": "Blueprint Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "doctype_name",
+   "fieldtype": "Data",
+   "label": "DocType Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "blueprint_kind",
+   "fieldtype": "Select",
+   "label": "Blueprint Kind",
+   "options": "Settings\nTransaction\nMaster\nLog\nChild Table\nReference Support",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_single",
+   "fieldtype": "Check",
+   "label": "Is Single"
+  },
+  {
+   "default": "0",
+   "fieldname": "ledger_touchpoint",
+   "fieldtype": "Check",
+   "label": "Ledger Touchpoint"
+  },
+  {
+   "fieldname": "source_reference",
+   "fieldtype": "Small Text",
+   "label": "Source Reference"
+  },
+  {
+   "fieldname": "rationale",
+   "fieldtype": "Small Text",
+   "label": "Rationale"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-04-25 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Trevo Architecture",
+ "name": "Trevo DocType Blueprint",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "blueprint_name"
+}
