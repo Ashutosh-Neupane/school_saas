@@ -1,0 +1,134 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "autoname": "format:QR-{PRN}-{YYYY}{MM}{DD}-#####",
+ "creation": "2026-05-05 16:30:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "amount",
+  "prn",
+  "remarks1",
+  "remarks2",
+  "sales_invoice",
+  "status",
+  "qr_message",
+  "fonepay_trace_id",
+  "payment_status",
+  "tax_amount",
+  "tax_refund",
+  "invoice_number",
+  "invoice_date",
+  "ws_url"
+ ],
+ "fields": [
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "reqd": 1
+  },
+  {
+   "fieldname": "prn",
+   "fieldtype": "Data",
+   "label": "PRN",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "remarks1",
+   "fieldtype": "Small Text",
+   "label": "Remarks 1",
+   "reqd": 1
+  },
+  {
+   "fieldname": "remarks2",
+   "fieldtype": "Small Text",
+   "label": "Remarks 2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "options": "Sales Invoice"
+  },
+  {
+   "default": "Pending",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Pending\nSuccess\nFailed\nVerified"
+  },
+  {
+   "fieldname": "qr_message",
+   "fieldtype": "Code",
+   "label": "QR Message",
+   "options": "JSON",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fonepay_trace_id",
+   "fieldtype": "Data",
+   "label": "Fonepay Trace ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payment_status",
+   "fieldtype": "Data",
+   "label": "Payment Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tax_amount",
+   "fieldtype": "Currency",
+   "label": "Tax Amount"
+  },
+  {
+   "fieldname": "tax_refund",
+   "fieldtype": "Currency",
+   "label": "Tax Refund"
+  },
+  {
+   "fieldname": "invoice_number",
+   "fieldtype": "Data",
+   "label": "Invoice Number"
+  },
+  {
+   "fieldname": "invoice_date",
+   "fieldtype": "Date",
+   "label": "Invoice Date"
+  },
+  {
+   "fieldname": "ws_url",
+   "fieldtype": "Data",
+   "label": "WebSocket URL",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-05-05 16:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dynamic QR",
+ "name": "Fonepay Transaction",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

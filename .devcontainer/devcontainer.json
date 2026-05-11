@@ -1,6 +1,6 @@
 {
-  "name": "ERPNext Frappe Dev Container",
-  "dockerComposeFile": "../docker-compose.enhanced.yml",
+  "name": "Trevo Whitelabel Dev Container",
+  "dockerComposeFile": "../docker-compose.trevo_whitelabel.yml",
   "service": "backend",
   "workspaceFolder": "/home/frappe/frappe-bench",
   "shutdownAction": "none",

@@ -1,0 +1,122 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "creation": "2026-05-05 16:30:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+  "field_order": [
+  "section_credentials",
+  "merchant_code",
+  "username",
+  "password",
+  "secret_key",
+  "section_urls",
+  "is_live",
+  "dev_url",
+  "live_url",
+  "dev_ws_url",
+  "live_ws_url",
+  "section_accounting",
+  "payment_method"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_credentials",
+   "fieldtype": "Section Break",
+   "label": "Credentials"
+  },
+  {
+   "fieldname": "merchant_code",
+   "fieldtype": "Data",
+   "label": "Merchant Code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "username",
+   "fieldtype": "Data",
+   "label": "Username",
+   "reqd": 1
+  },
+  {
+   "fieldname": "password",
+   "fieldtype": "Password",
+   "label": "Password",
+   "reqd": 1
+  },
+  {
+   "fieldname": "secret_key",
+   "fieldtype": "Password",
+   "label": "Secret Key",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_urls",
+   "fieldtype": "Section Break",
+   "label": "URLs"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_live",
+   "fieldtype": "Check",
+   "label": "Is Live"
+  },
+  {
+   "default": "https://dev-merchantapi.fonepay.com/api",
+   "fieldname": "dev_url",
+   "fieldtype": "Data",
+   "label": "Dev URL"
+  },
+  {
+   "default": "https://merchantapi.fonepay.com/api",
+   "fieldname": "live_url",
+   "fieldtype": "Data",
+   "label": "Live URL"
+  },
+  {
+   "default": "wss://dev-ws.fonepay.com/convergent-webSocket-web/merchantEndPoint",
+   "fieldname": "dev_ws_url",
+   "fieldtype": "Data",
+   "label": "Dev WebSocket URL"
+  },
+  {
+   "default": "wss://ws.fonepay.com/convergent-webSocket-web/merchantEndPoint",
+   "fieldname": "live_ws_url",
+   "fieldtype": "Data",
+   "label": "Live WebSocket URL"
+  },
+  {
+   "fieldname": "section_accounting",
+   "fieldtype": "Section Break",
+   "label": "Accounting Integration"
+  },
+  {
+   "fieldname": "payment_method",
+   "fieldtype": "Link",
+   "label": "Mode of Payment",
+   "options": "Mode of Payment"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-05-05 16:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dynamic QR",
+ "name": "Fonepay Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

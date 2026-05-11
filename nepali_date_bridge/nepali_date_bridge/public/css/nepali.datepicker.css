@@ -1,223 +1,154 @@
-.ndc-chevron::before {
-    border-style: solid;
-    border-width: .25em .25em 0 0;
-    content: "";
-    display: inline-block;
-    height: .3em;
-    left: .15em;
-    position: relative;
-    top: 5px;
-    transform: rotate(-45deg);
-    vertical-align: top;
-    width: .3em;
-    border-color: #fff;
-    box-sizing: initial
+/* Trevo Dual-Date Nepali Calendar Styles - Inner Toggle Edition */
+
+.trevo-nepali-calendar-popover.bigger {
+    width: 270px !important;
+    padding: 14px !important;
 }
 
-.ndc-chevron.ndc-right:before {
-    left: -1px;
-    transform: rotate(45deg);
-    top: 10px;
-}
-
-.ndc-chevron.ndc-left:before {
-    left: 1px;
-    transform: rotate(-135deg);
-    top: 10px;
-}
-
-div#ndp-nepali-box {
+.trevo-nepali-calendar-popover {
     position: absolute;
-    top: -999px;
-    z-index: 9999
-}
-
-div#ndp-nepali-box,div.ndp-nepali-box {
-    width: 260px;
-    font-family: "Trebuchet MS",Tahoma,Verdana,Arial,sans-serif;
-    border: 1px solid #ededed;
-    background-color: #fdfefe;
-    padding: 2px;
-    box-shadow: -7px 15px 10px -17px rgba(0,0,0,.2), 0 8px 10px 1px rgba(0,0,0,.14), 0 3px 7px 2px rgba(0,0,0,.12);
-    border-radius: 15px;
-}
-
-div.ndp-nepali-calendar-div div.ndp-nepali-box {
-    top: unset!important
-}
-
-div#ndp-nepali-box .hidden,div.ndp-nepali-box .hidden {
-    display: none
-}
-
-div#ndp-table-div {
-    margin: 0
-}
-
-div#ndp-table-div table {
-    border-spacing: 2px;
-    border-collapse: separate
-}
-
-div.ndp-nepali-box td.ndp-link-disabled a {
-    cursor: default!important
-}
-
-div#ndp-nepali-box td.ndp-date,div.ndp-nepali-box td.ndp-date {
-    padding: 2px;
-    /* border: 1px solid #c5dbec; */
-    /* background: #dfeffc; */
-    color: #2e6e9e
-}
-
-div#ndp-nepali-box td.ndp-selected,div.ndp-nepali-box td.ndp-selected {
-    border: 1px solid #171717;
-    background: #171717;
-    color: #fff;
-    text-align: center;
-    border-radius:5px
-}
-
-div#ndp-nepali-box td.ndp-current,div.ndp-nepali-box td.ndp-current {
-	padding: 2px;
-    border: 1px solid #000000;
-    background: #f5f8f9;
-    text-align: center;
-    font-weight: 700;
+    background: #fff;
+    border: 1px solid #d1d8dd;
     border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    z-index: 10000000;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, sans-serif;
 }
 
-div#ndp-nepali-box td.ndp-current a,div.ndp-nepali-box td.ndp-current a {
-	color: #000000;
-    display: block;
-    font-size: 2em;
-}
-
-div#ndp-nepali-box td.ndp-date a,div#ndp-nepali-box td.ndp-selected a,div.ndp-nepali-box td.ndp-date a,div.ndp-nepali-box td.ndp-selected a {
-    display: block;
-    color: #171717 !important;
-    text-decoration: none;
-    width: 30px;
-    font-weight: 500;
-    padding: 4px;
-    font-size: 1.2em;
-    text-align: center;
-}
-
-div#ndp-nepali-box td.ndp-selected a, div.ndp-nepali-box td.ndp-selected a {
-    color: #ffffff !important;
-}
-
-div.ndp-nepali-box td.ndp-selected a {
-		color: #ffffff !important;
-}
-
-a.ndp-disabled {
-    color: #ccc!important
-}
-
-div#ndp-nepali-box td.ndp-current:hover,div#ndp-nepali-box td.ndp-date:hover,div.ndp-nepali-box td.ndp-current:hover,div.ndp-nepali-box td.ndp-date:hover {
-	padding: 2px;
-    background: #f3f3f3;
-    border-radius: 10px;
-}
-
-div#ndp-nepali-box td.ndp-date a:hover,div.ndp-nepali-box td.ndp-date a:hover {
-    color: #1c94c4
-}
-
-div#ndp-nepali-box table,div.ndp-nepali-box table {
-    width: 100%
-}
-
-div#ndp-nepali-box table,div#ndp-nepali-box td,div#ndp-nepali-box tr,div.ndp-nepali-box table,div.ndp-nepali-box td,div.ndp-nepali-box tr {
-    font-size: 12px;
-    height: 19px;
-    line-height: 19px;
-    border-collapse: separate;
-    border-spacing: 2px
-}
-
-div#ndp-nepali-box a,div.ndp-nepali-box a {
-    text-decoration: none
-}
-
-.ndp-days th,.ndp-header {
-	text-align: center;
-    font-weight: 600;
-    font-size: 1.3em;
-}
-
-.ndp-header {
-    border: 1px solid #ffffff;
-    background: #ffffff;
-    color: #000;
-    font-size: 13px;
-    padding: 10px;
-    line-height: 20px;
-    margin: 2px;
+.calendar-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-bottom: 12px;
 }
 
-.ndp-next:hover,.ndp-prev:hover {
-    background: #2b2b3a;
+.header-selectors {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+    justify-content: center;
 }
 
-.ndp-next,.ndp-prev {
-    display: inline-block;
-    width: 2em;
-    height: 2em;
-    background: #171717;
-    border-radius: 50%
+.header-selectors select {
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    padding: 2px 4px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #1a202c;
+    cursor: pointer;
+    outline: none;
+    max-width: 85px;
 }
 
-.ndp-next.ndp-disabled,.ndp-prev.ndp-disabled {
-    background: #ccc
+.header-selectors select:hover {
+    border-color: #10b981;
 }
 
-.ndp-prev {
-    left: 7px
-}
-
-.ndp-next {
-    right: 7px
-}
-
-#currentMonth #ndp-month-select,#currentMonth #ndp-year-select {
-	color: #000;
+.prev-month, .next-month {
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    color: #10b981;
     font-size: 14px;
-    font-weight: 400;
-    padding: 4px 9px 0;
-    height: 30px;
-    margin-right: 2px;
+    transition: all 0.2s;
 }
 
-.ndp-corner-all,.ndp-corner-left,.ndp-corner-tl,.ndp-corner-top {
-    -moz-border-radius-topleft: 5px;
-    -webkit-border-top-left-radius: 5px;
-    -khtml-border-top-left-radius: 5px;
-    border-top-left-radius: 5px
+.prev-month:hover, .next-month:hover {
+    background: #f0fdf4;
+    transform: scale(1.1);
 }
 
-.ndp-corner-all,.ndp-corner-right,.ndp-corner-top,.ndp-corner-tr {
-    -moz-border-radius-topright: 5px;
-    -webkit-border-top-right-radius: 5px;
-    -khtml-border-top-right-radius: 5px;
-    border-top-right-radius: 5px
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 10px;
+    color: #718096;
+    margin-bottom: 8px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
 
-.ndp-corner-all,.ndp-corner-bl,.ndp-corner-bottom,.ndp-corner-left {
-    -moz-border-radius-bottomleft: 5px;
-    -webkit-border-bottom-left-radius: 5px;
-    -khtml-border-bottom-left-radius: 5px;
-    border-bottom-left-radius: 5px
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
 }
 
-.ndp-corner-all,.ndp-corner-bottom,.ndp-corner-br,.ndp-corner-right {
-    -moz-border-radius-bottomright: 5px;
-    -webkit-border-bottom-right-radius: 5px;
-    -khtml-border-bottom-right-radius: 5px;
-    border-bottom-right-radius: 5px
+.calendar-grid .day {
+    height: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.15s;
+    background: #f8fafc;
+    position: relative;
+    border: 1px solid transparent;
+}
+
+.calendar-grid .day:hover:not(.empty) {
+    background: #f1f5f9;
+    border-color: #10b981;
+}
+
+.calendar-grid .day.is-today {
+    background: #ecfdf5;
+    color: #10b981;
+    font-weight: 800;
+}
+
+.calendar-grid .day.is-selected {
+    border: 2px solid #10b981 !important;
+    background: #fff !important;
+    color: #1a202c !important;
+    box-shadow: inset 0 0 0 1px #fff, 0 4px 6px -1px rgba(16, 185, 129, 0.2);
+}
+
+.calendar-grid .day.is-selected .bs-day {
+    color: #10b981;
+}
+
+.bs-day {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ad-day-small {
+    font-size: 7px;
+    color: #a0aec0;
+    margin-top: 1px;
+}
+
+.day.empty {
+    background: transparent !important;
+    cursor: default;
+}
+
+/* Inner Toggle - Positioned inside the input field */
+.trevo-date-toggle-inner {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #e2e8f0;
+    color: #10b981;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    z-index: 4;
+    transition: all 0.2s;
+    user-select: none;
+}
+
+.trevo-date-toggle-inner:hover {
+    background: #10b981;
+    color: #fff;
 }

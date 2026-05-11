@@ -33,21 +33,26 @@ class TrevoScaffoldTests(unittest.TestCase):
 		self.assertTrue((ROOT / "Dockerfile.trevo_architecture").is_file())
 		self.assertTrue((ROOT / "docker-compose.trevo_architecture.yml").is_file())
 
-	def test_manifest_and_inventory_targets_align(self):
+	def test_manifest_and_catalog_targets_align(self):
 		manifest = json.loads((ROOT / "trevo_architecture" / "manifest.json").read_text())
 		self.assertEqual(manifest["source_app"], "denimnation_ecommerce")
 		self.assertIn("nepali_date_bridge", manifest["shared_foundation"])
 
-	def test_generated_inventory_files_exist(self):
-		generated_dir = ROOT / "trevo_architecture" / "generated"
+	def test_catalog_files_exist(self):
+		catalog_dir = ROOT / "trevo_architecture" / "catalog"
 		expected = {
-			"SOURCE_APP_DISSECTION.md",
-			"denimnation_ecommerce_inventory.json",
-			"nepal_compliance_reference_inventory.json",
-			"trevo_owner_matrix.json",
+			"FEATURE_SURFACE_CATALOG.md",
+			"api_endpoint_catalog.json",
+			"denimnation_feature_catalog.json",
+			"nepal_compliance_pattern_catalog.json",
+			"parity_status.json",
+			"trevo_migration_catalog.json",
 		}
-		self.assertTrue(generated_dir.is_dir())
-		self.assertEqual(expected, {path.name for path in generated_dir.iterdir() if path.is_file()})
+		self.assertTrue(catalog_dir.is_dir())
+		self.assertEqual(expected, {path.name for path in catalog_dir.iterdir() if path.is_file()})
+
+	def test_context_file_exists(self):
+		self.assertTrue((ROOT / "CONTEXT.md").is_file())
 
 
 if __name__ == "__main__":

@@ -1,0 +1,69 @@
+{
+    "actions": [],
+    "allow_import": 1,
+    "creation": "2024-04-27 12:00:00.000000",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "field_order": [
+        "calendar_settings_section",
+        "default_calendar_view",
+        "column_break_sbjt",
+        "fiscal_year_start_month",
+        "nepali_date_format"
+    ],
+    "fields": [
+        {
+            "fieldname": "calendar_settings_section",
+            "fieldtype": "Section Break",
+            "label": "Calendar Settings"
+        },
+        {
+            "default": "Gregorian (AD)",
+            "fieldname": "default_calendar_view",
+            "fieldtype": "Select",
+            "label": "Default Calendar View",
+            "options": "Gregorian (AD)\nNepali (BS)"
+        },
+        {
+            "fieldname": "column_break_sbjt",
+            "fieldtype": "Column Break"
+        },
+        {
+            "default": "Ashar",
+            "fieldname": "fiscal_year_start_month",
+            "fieldtype": "Select",
+            "label": "Fiscal Year Start Month",
+            "options": "Baisakh\nJestha\nAshar\nShrawan\nBhadra\nAshwin\nKartik\nMangsir\nPoush\nMagh\nFalgun\nChaitra"
+        },
+        {
+            "default": "YYYY-MM-DD",
+            "fieldname": "nepali_date_format",
+            "fieldtype": "Select",
+            "label": "Nepali Date Format",
+            "options": "YYYY-MM-DD\nDD-MM-YYYY\nMM-DD-YYYY"
+        }
+    ],
+    "index_web_pages_for_search": 1,
+    "issingle": 1,
+    "links": [],
+    "modified": "2024-04-27 12:05:00.000000",
+    "modified_by": "Administrator",
+    "module": "Nepali Date",
+    "name": "Nepali Date Settings",
+    "owner": "Administrator",
+    "permissions": [
+        {
+            "create": 1,
+            "delete": 1,
+            "email": 1,
+            "print": 1,
+            "read": 1,
+            "role": "System Manager",
+            "share": 1,
+            "write": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "states": []
+}

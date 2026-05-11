@@ -20,7 +20,7 @@ class TrevoArchitectureTests(unittest.TestCase):
 				"trevo_commerce_payments_nepal",
 				"trevo_commerce_compliance_nepal",
 				"trevo_commerce_ops",
-				"trevo_whitelabel",
+				"trevo_whitelabel_nepal",
 				"trevo_hr_nepal",
 				"trevo_accounting_nepal",
 			],
@@ -52,7 +52,7 @@ class TrevoArchitectureTests(unittest.TestCase):
 			"trevo_commerce_payments_nepal",
 			"trevo_commerce_compliance_nepal",
 			"trevo_commerce_ops",
-			"trevo_whitelabel",
+			"trevo_whitelabel_nepal",
 		):
 			self.assertIn(app_name, settings_split)
 			self.assertGreater(len(settings_split[app_name]), 0)

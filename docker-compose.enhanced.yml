@@ -1,3 +1,5 @@
+name: school_enhanced
+
 services:
   backend:
     build: .
@@ -10,9 +12,10 @@ services:
       - apps:/home/frappe/frappe-bench/apps
       - ./denimnation_ecommerce:/home/frappe/frappe-bench/apps/denimnation_ecommerce
       - ./nepali_date_bridge:/home/frappe/frappe-bench/apps/nepali_date_bridge
+      - ./dynamic_qr:/home/frappe/frappe-bench/apps/dynamic_qr
       - assets:/home/frappe/frappe-bench/sites/assets
       - logs:/home/frappe/frappe-bench/logs
-  
+
   configurator:
     image: custom-erpnext-hrms:latest
     depends_on:
@@ -27,14 +30,7 @@ services:
       - -c
     command:
       - >
-        ls -1 apps > sites/apps.txt;
-        bench set-config -g db_host $$DB_HOST;
-        bench set-config -gp db_port $$DB_PORT;
-        bench set-config -g redis_cache "redis://$$REDIS_CACHE";
-        bench set-config -g redis_queue "redis://$$REDIS_QUEUE";
-        bench set-config -g redis_socketio "redis://$$REDIS_QUEUE";
-        bench set-config -gp socketio_port $$SOCKETIO_PORT;
-        python3 -c 'import json; path = "sites/common_site_config.json"; data = json.load(open(path)) if __import__("os").path.exists(path) else {}; data["user_type_doctype_limit"] = {"employee_self_service": 100, "vendor": 100}; data["allow_cors"] = "*"; json.dump(data, open(path, "w"), indent=1)';
+        ls -1 apps > apps.txt; ls -1 apps > sites/apps.txt; bench set-config -g db_host $$DB_HOST; bench set-config -gp db_port $$DB_PORT; bench set-config -g redis_cache "redis://$$REDIS_CACHE"; bench set-config -g redis_queue "redis://$$REDIS_QUEUE"; bench set-config -g redis_socketio "redis://$$REDIS_QUEUE"; bench set-config -gp socketio_port $$SOCKETIO_PORT; python3 -c 'import json; path = "sites/common_site_config.json"; data = json.load(open(path)) if __import__("os").path.exists(path) else {}; data["user_type_doctype_limit"] = {"employee_self_service": 100, "vendor": 100}; data["allow_cors"] = "*"; json.dump(data, open(path, "w"), indent=1)';
     environment:
       DB_HOST: db
       DB_PORT: "3306"
@@ -46,9 +42,10 @@ services:
       - apps:/home/frappe/frappe-bench/apps
       - ./denimnation_ecommerce:/home/frappe/frappe-bench/apps/denimnation_ecommerce
       - ./nepali_date_bridge:/home/frappe/frappe-bench/apps/nepali_date_bridge
+      - ./dynamic_qr:/home/frappe/frappe-bench/apps/dynamic_qr
       - assets:/home/frappe/frappe-bench/sites/assets
       - logs:/home/frappe/frappe-bench/logs
-  
+
   create-site:
     image: custom-erpnext-hrms:latest
     depends_on:
@@ -64,6 +61,7 @@ services:
       - apps:/home/frappe/frappe-bench/apps
       - ./denimnation_ecommerce:/home/frappe/frappe-bench/apps/denimnation_ecommerce
       - ./nepali_date_bridge:/home/frappe/frappe-bench/apps/nepali_date_bridge
+      - ./dynamic_qr:/home/frappe/frappe-bench/apps/dynamic_qr
       - assets:/home/frappe/frappe-bench/sites/assets
       - logs:/home/frappe/frappe-bench/logs
     entrypoint:
@@ -71,37 +69,8 @@ services:
       - -c
     command:
       - >
-        wait-for-it -t 120 db:3306 &&
-        wait-for-it -t 120 redis-cache:6379 &&
-        wait-for-it -t 120 redis-queue:6379 &&
-        export start=$$(date +%s) &&
-        until [[ -n $$(grep -hs ^ sites/common_site_config.json | jq -r ".db_host // empty") ]] &&
-        [[ -n $$(grep -hs ^ sites/common_site_config.json | jq -r ".redis_cache // empty") ]] &&
-        [[ -n $$(grep -hs ^ sites/common_site_config.json | jq -r ".redis_queue // empty") ]]; do
-        echo "Waiting for sites/common_site_config.json to be created" &&
-        sleep 5 &&
-        if (( $$(date +%s)-start > 120 )); then
-        echo "could not find sites/common_site_config.json with required keys" &&
-        exit 1;
-        fi;
-        done &&
-        echo "sites/common_site_config.json found" &&
-        sleep 5 &&
-        if [ -d "sites/localhost" ]; then
-        echo "Site localhost already exists, running migrate." &&
-        /home/frappe/frappe-bench/env/bin/python -m pip install -e /home/frappe/frappe-bench/apps/nepali_date_bridge &&
-        bench --site localhost install-app nepali_date_bridge || true &&
-        bench --site localhost migrate &&
-        printf '%s\n' localhost > sites/currentsite.txt;
-        else
-        ls -1 apps > sites/apps.txt &&
-        /home/frappe/frappe-bench/env/bin/python -m pip install -e /home/frappe/frappe-bench/apps/nepali_date_bridge &&
-        bench new-site --mariadb-root-username=root --mariadb-root-password=admin --mariadb-user-host-login-scope=% --admin-password=admin --install-app erpnext --install-app hrms --install-app denimnation_ecommerce --install-app nepali_date_bridge --set-default localhost &&
-        echo "Building frontend assets (CSS/JS)..." &&
-        export PATH="/home/frappe/.nvm/versions/node/v24.12.0/bin:$$PATH" &&
-        cd /home/frappe/frappe-bench && bench build --app frappe --app erpnext --app hrms --app denimnation_ecommerce --app nepali_date_bridge;
-        fi
-  
+        wait-for-it -t 120 db:3306 && wait-for-it -t 120 redis-cache:6379 && wait-for-it -t 120 redis-queue:6379 && export start=$$(date +%s) && until [[ -n $$(grep -hs ^ sites/common_site_config.json | jq -r ".db_host // empty") ]] && [[ -n $$(grep -hs ^ sites/common_site_config.json | jq -r ".redis_cache // empty") ]] && [[ -n $$(grep -hs ^ sites/common_site_config.json | jq -r ".redis_queue // empty") ]]; do echo "Waiting for sites/common_site_config.json to be created" && sleep 5 && if (( $$(date +%s)-start > 120 )); then echo "could not find sites/common_site_config.json with required keys" && exit 1; fi; done && echo "sites/common_site_config.json found" && sleep 5 && export PATH="/home/frappe/.nvm/versions/node/v24.12.0/bin:$$PATH" && cd /home/frappe/frappe-bench && ls -1 apps > apps.txt && if [ -d "sites/localhost" ]; then echo "Site localhost already exists, running migrate and rebuild." && bench --site localhost install-app denimnation_ecommerce || true && bench --site localhost install-app nepali_date_bridge || true && bench --site localhost install-app dynamic_qr || true && bench --site localhost migrate && printf '%s\n' localhost > sites/currentsite.txt; else ls -1 apps > sites/apps.txt && bench new-site --mariadb-root-username=root --mariadb-root-password=admin --mariadb-user-host-login-scope=% --admin-password=admin --install-app erpnext --install-app hrms --install-app denimnation_ecommerce --install-app nepali_date_bridge --install-app dynamic_qr --set-default localhost; fi && echo "Building frontend assets (CSS/JS)..." && bench build --app frappe --app erpnext --app hrms --app denimnation_ecommerce --app nepali_date_bridge
+
   db:
     image: mariadb:10.6
     healthcheck:
@@ -120,7 +89,7 @@ services:
       MYSQL_ROOT_PASSWORD: admin
     volumes:
       - db-data:/var/lib/mysql
-  
+
   frontend:
     image: custom-erpnext-hrms:latest
     depends_on:
@@ -147,11 +116,12 @@ services:
       - apps:/home/frappe/frappe-bench/apps
       - ./denimnation_ecommerce:/home/frappe/frappe-bench/apps/denimnation_ecommerce
       - ./nepali_date_bridge:/home/frappe/frappe-bench/apps/nepali_date_bridge
+      - ./dynamic_qr:/home/frappe/frappe-bench/apps/dynamic_qr
       - assets:/home/frappe/frappe-bench/sites/assets
       - logs:/home/frappe/frappe-bench/logs
     ports:
       - "8080:8080"
-  
+
   queue-long:
     image: custom-erpnext-hrms:latest
     depends_on:
@@ -167,9 +137,10 @@ services:
       - apps:/home/frappe/frappe-bench/apps
       - ./denimnation_ecommerce:/home/frappe/frappe-bench/apps/denimnation_ecommerce
       - ./nepali_date_bridge:/home/frappe/frappe-bench/apps/nepali_date_bridge
+      - ./dynamic_qr:/home/frappe/frappe-bench/apps/dynamic_qr
       - assets:/home/frappe/frappe-bench/sites/assets
       - logs:/home/frappe/frappe-bench/logs
-  
+
   queue-short:
     image: custom-erpnext-hrms:latest
     depends_on:
@@ -185,9 +156,10 @@ services:
       - apps:/home/frappe/frappe-bench/apps
       - ./denimnation_ecommerce:/home/frappe/frappe-bench/apps/denimnation_ecommerce
       - ./nepali_date_bridge:/home/frappe/frappe-bench/apps/nepali_date_bridge
+      - ./dynamic_qr:/home/frappe/frappe-bench/apps/dynamic_qr
       - assets:/home/frappe/frappe-bench/sites/assets
       - logs:/home/frappe/frappe-bench/logs
-  
+
   redis-queue:
     image: redis:6.2-alpine
     deploy:
@@ -195,7 +167,7 @@ services:
         condition: on-failure
     volumes:
       - redis-queue-data:/data
-  
+
   redis-cache:
     image: redis:6.2-alpine
     deploy:
@@ -203,7 +175,7 @@ services:
         condition: on-failure
     volumes:
       - redis-cache-data:/data
-  
+
   scheduler:
     image: custom-erpnext-hrms:latest
     depends_on:
@@ -217,9 +189,10 @@ services:
       - apps:/home/frappe/frappe-bench/apps
       - ./denimnation_ecommerce:/home/frappe/frappe-bench/apps/denimnation_ecommerce
       - ./nepali_date_bridge:/home/frappe/frappe-bench/apps/nepali_date_bridge
+      - ./dynamic_qr:/home/frappe/frappe-bench/apps/dynamic_qr
       - assets:/home/frappe/frappe-bench/sites/assets
       - logs:/home/frappe/frappe-bench/logs
-  
+
   websocket:
     image: custom-erpnext-hrms:latest
     depends_on:
@@ -236,9 +209,9 @@ services:
       - apps:/home/frappe/frappe-bench/apps
       - ./denimnation_ecommerce:/home/frappe/frappe-bench/apps/denimnation_ecommerce
       - ./nepali_date_bridge:/home/frappe/frappe-bench/apps/nepali_date_bridge
+      - ./dynamic_qr:/home/frappe/frappe-bench/apps/dynamic_qr
       - assets:/home/frappe/frappe-bench/sites/assets
       - logs:/home/frappe/frappe-bench/logs
-
 
   tester-ecommerce:
     image: custom-erpnext-hrms:latest
@@ -253,6 +226,7 @@ services:
       - apps:/home/frappe/frappe-bench/apps
       - ./denimnation_ecommerce:/home/frappe/frappe-bench/apps/denimnation_ecommerce
       - ./nepali_date_bridge:/home/frappe/frappe-bench/apps/nepali_date_bridge
+      - ./dynamic_qr:/home/frappe/frappe-bench/apps/dynamic_qr
       - assets:/home/frappe/frappe-bench/sites/assets
       - logs:/home/frappe/frappe-bench/logs
     environment:
@@ -296,34 +270,8 @@ services:
       - --out
       - json=/results/summary.json
       - /scripts/load_test.js
-
   # 🔥 NEW: Biometric Attendance Sync Service
-  biometric-sync:
-    build:
-      context: ./biometric-attendance-sync-tool
-      dockerfile: Dockerfile
-    container_name: erpnext-biometric-sync
-    depends_on:
-      frontend:
-        condition: service_started
-      backend:
-        condition: service_started
-    restart: unless-stopped
-    volumes:
-      - ./biometric-attendance-sync-tool:/app
-      - biometric-logs:/app/logs
-      - ./biometric-attendance-sync-tool/local_config.py:/app/local_config.py
-    environment:
-      - PYTHONUNBUFFERED=1
-      - ERPNEXT_URL=http://frontend:8080
-    # Use bridge network (default) to communicate with other containers
-    # network_mode: host
-    healthcheck:
-      test: ["CMD", "python", "-c", "import os; exit(0 if os.path.exists('/app/logs/sync.log') else 1)"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 40s
+
 
 volumes:
   db-data:
@@ -333,6 +281,7 @@ volumes:
   assets:
   apps:
   logs:
-  biometric-logs:  # New volume for biometric sync logs
-  # k6 results are written to a host-mounted folder (./k6-results), not a named volume,
-  # so no entry needed here — the bind mount in the k6 service handles it.
+  biometric-logs:
+    # New volume for biometric sync logs
+    # k6 results are written to a host-mounted folder (./k6-results), not a named volume,
+    # so no entry needed here — the bind mount in the k6 service handles it.
