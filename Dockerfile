@@ -1,10 +1,10 @@
-FROM frappe/erpnext:v16.3.0
+FROM frappe/erpnext:v16.63.0
 
 USER root
 RUN apt-get update && apt-get install -y wget curl procps && rm -rf /var/lib/apt/lists/*
 
 USER frappe
-RUN bench get-app hrms --skip-assets
+RUN bench get-app hrms --branch version-16 --skip-assets
 
 # Copy the custom apps into the container
 COPY --chown=frappe:frappe ./denimnation_ecommerce /home/frappe/frappe-bench/apps/denimnation_ecommerce

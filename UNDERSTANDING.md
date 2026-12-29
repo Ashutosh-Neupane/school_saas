@@ -2,10 +2,10 @@
 
 This file is now the short workspace guide. The deeper explanation lives in:
 
-- [APP_LANDSCAPE.md](/Users/ashutoshneupane/Desktop/School_saas/APP_LANDSCAPE.md)
-- [TREVO_SYSTEM_GUIDE.md](/Users/ashutoshneupane/Desktop/School_saas/TREVO_SYSTEM_GUIDE.md)
-- [NEPAL_COMPLIANCE_PATTERNS.md](/Users/ashutoshneupane/Desktop/School_saas/NEPAL_COMPLIANCE_PATTERNS.md)
-- [trevo_architecture/manifest.json](/Users/ashutoshneupane/Desktop/School_saas/trevo_architecture/manifest.json)
+- [APP_LANDSCAPE.md](./APP_LANDSCAPE.md)
+- [TREVO_SYSTEM_GUIDE.md](./TREVO_SYSTEM_GUIDE.md)
+- [NEPAL_COMPLIANCE_PATTERNS.md](./NEPAL_COMPLIANCE_PATTERNS.md)
+- [trevo_architecture/manifest.json](./trevo_architecture/manifest.json)
 
 ## 1. Current Working Baseline
 
